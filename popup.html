@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt Refiner</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">🪄</div>
+            <h1>AI Prompt Refiner</h1>
+            <p>Transform ideas into actionable prompts</p>
+        </div>
+
+        <div class="form-section">
+            <div class="input-group">
+                <label for="projectName">Project Name *</label>
+                <input type="text" id="projectName" placeholder="e.g., E-commerce Dashboard">
+            </div>
+
+            <div class="input-group">
+                <label for="problemDescription">Problem to Solve *</label>
+                <textarea id="problemDescription" rows="3" placeholder="Describe the problem you're solving..."></textarea>
+            </div>
+
+            <div class="input-group">
+                <label for="techStack">Tech Stack *</label>
+                <input type="text" id="techStack" placeholder="e.g., React, Node.js, MongoDB">
+            </div>
+
+            <div class="input-group">
+                <label for="apiKey">Gemini API Key *</label>
+                <input type="password" id="apiKey" placeholder="Enter your API key">
+                <div class="help-text">
+                    <a href="https://makersuite.google.com/app/apikey" target="_blank">Get API Key</a>
+                </div>
+            </div>
+
+            <div class="error-message" id="errorMessage" style="display: none;"></div>
+
+            <button id="generateBtn" class="generate-btn">
+                <span class="btn-text">Generate Refined Prompt</span>
+                <span class="btn-loading" style="display: none;">
+                    <span class="spinner"></span>
+                    Generating...
+                </span>
+            </button>
+        </div>
+
+        <div class="output-section" id="outputSection" style="display: none;">
+            <div class="output-header">
+                <h3>Refined Prompt</h3>
+                <button id="copyBtn" class="copy-btn">
+                    <span class="copy-icon">📋</span>
+                    <span class="copy-text">Copy</span>
+                </button>
+            </div>
+            <div class="output-content" id="outputContent"></div>
+            <div class="usage-tip">
+                💡 <strong>Tip:</strong> Copy and paste this into any AI tool for targeted assistance!
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <button id="settingsBtn" class="settings-btn">⚙️ Settings</button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
